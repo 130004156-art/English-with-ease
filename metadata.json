@@ -1,0 +1,6 @@
+{
+  "name": "English With Ease",
+  "description": "A calm, voice-first English learning companion for Tamil-speaking adult learners with natural translation, gentle grammar coaching, daily lessons, and live AI conversation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

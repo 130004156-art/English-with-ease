@@ -1,0 +1,428 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner profile and preferences for English With Ease.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["tamil_supported", "english_focused"]
+        },
+        "learningLevel": {
+          "type": "string",
+          "enum": ["beginner", "elementary", "confident"]
+        },
+        "dailyGoalMinutes": {
+          "type": "number"
+        },
+        "dailyGoalSentences": {
+          "type": "number"
+        },
+        "voiceSpeed": {
+          "type": "number"
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "useGeminiVoice": {
+          "type": "boolean"
+        },
+        "reminderEnabled": {
+          "type": "boolean"
+        },
+        "reminderTime": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredLanguage",
+        "learningLevel",
+        "dailyGoalMinutes",
+        "dailyGoalSentences",
+        "voiceSpeed",
+        "soundEnabled",
+        "useGeminiVoice",
+        "reminderEnabled",
+        "reminderTime",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StreakState": {
+      "title": "StreakState",
+      "description": "Learner streak count, longest streak, and grace days.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "currentStreak": {
+          "type": "number"
+        },
+        "longestStreak": {
+          "type": "number"
+        },
+        "lastPracticeDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "graceDaysAvailable": {
+          "type": "number"
+        },
+        "graceDaysUsedDates": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "currentStreak",
+        "longestStreak",
+        "lastPracticeDate",
+        "graceDaysAvailable",
+        "graceDaysUsedDates",
+        "updatedAt"
+      ]
+    },
+    "DailyProgress": {
+      "title": "DailyProgress",
+      "description": "Per-day learning activity metrics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "practiceMinutes": {
+          "type": "number"
+        },
+        "practiceSeconds": {
+          "type": "number"
+        },
+        "completedLessons": {
+          "type": "number"
+        },
+        "wordsLearned": {
+          "type": "number"
+        },
+        "sentencesPractised": {
+          "type": "number"
+        },
+        "conversationsCompleted": {
+          "type": "number"
+        },
+        "goalCompleted": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "date",
+        "practiceMinutes",
+        "practiceSeconds",
+        "completedLessons",
+        "wordsLearned",
+        "sentencesPractised",
+        "conversationsCompleted",
+        "goalCompleted",
+        "updatedAt"
+      ]
+    },
+    "VocabularyItem": {
+      "title": "VocabularyItem",
+      "description": "Learned English vocabulary word with Tamil meaning and revision status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "tamilMeaning": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "exampleSentence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "learnedDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "revisionCount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["learning", "practised", "mastered"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "word",
+        "tamilMeaning",
+        "exampleSentence",
+        "topic",
+        "learnedDate",
+        "revisionCount",
+        "status",
+        "updatedAt"
+      ]
+    },
+    "GrammarMistake": {
+      "title": "GrammarMistake",
+      "description": "Tracked grammar correction for gentle adaptive learning.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "originalSentence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "correctedSentence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "tamilExplanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "lastDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "repeatCount": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "originalSentence",
+        "correctedSentence",
+        "tamilExplanation",
+        "category",
+        "lastDate",
+        "repeatCount",
+        "updatedAt"
+      ]
+    },
+    "ConversationSession": {
+      "title": "ConversationSession",
+      "description": "Saved AI tutor conversation session transcript and summary.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["tamil_supported", "english_focused"]
+        },
+        "learningSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "messageCount": {
+          "type": "number"
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "transcript": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "sessionDate",
+        "topic",
+        "mode",
+        "learningSummary",
+        "messageCount",
+        "durationMinutes",
+        "transcript",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PractisedSentence": {
+      "title": "PractisedSentence",
+      "description": "Saved Tamil-to-English translations and practiced sentences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sourceText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "englishText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "tamilExplanation": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["translation", "grammar", "daily_sentence"]
+        },
+        "practiceDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "sourceText",
+        "englishText",
+        "tamilExplanation",
+        "kind",
+        "practiceDate",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile and learning preferences."
+    },
+    "/users/{userId}/streaks/{streakId}": {
+      "schema": { "$ref": "#/entities/StreakState" },
+      "description": "Private streak counter and grace day tracking."
+    },
+    "/users/{userId}/dailyProgress/{dateId}": {
+      "schema": { "$ref": "#/entities/DailyProgress" },
+      "description": "Private per-day progress metrics."
+    },
+    "/users/{userId}/vocabulary/{wordId}": {
+      "schema": { "$ref": "#/entities/VocabularyItem" },
+      "description": "Private learned English vocabulary items and revision state."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/GrammarMistake" },
+      "description": "Private grammar corrections used for personalized lessons."
+    },
+    "/users/{userId}/conversations/{sessionId}": {
+      "schema": { "$ref": "#/entities/ConversationSession" },
+      "description": "Private AI conversation partner session transcripts."
+    },
+    "/users/{userId}/savedSentences/{sentenceId}": {
+      "schema": { "$ref": "#/entities/PractisedSentence" },
+      "description": "Private saved translations and practiced everyday sentences."
+    }
+  }
+}
